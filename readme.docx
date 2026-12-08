@@ -1,0 +1,123 @@
+# 💰 Income & Expense Tracker
+
+\<p align="center">   \<b>✨ Track Your Money | Manage Your Spending | Stay Financially Smart ✨\</b> \</p>
+
+\<p align="center">   A simple, responsive and interactive web application to manage personal finances efficiently. \</p>
+
+---
+
+## 📌 About The Project
+
+The **Income & Expense Tracker** is a web-based financial management application developed using HTML, CSS and JavaScript. It helps users record their income and expenses, monitor their spending habits, and calculate their available balance instantly.
+
+With a clean interface and easy-to-use features, users can manage their daily financial activities in one place.
+
+
+*✨ A quick look at the Income & Expense Tracker dashboard.*
+
+## ✨ Key Features
+
+- 💵 **Add Income** – Easily record your earnings.
+- 💸 **Add Expenses** – Track your daily spending.
+- 📊 **Total Income** – View your total earnings.
+- 📉 **Total Expenses** – Monitor your spending.
+- 🧮 **Balance Calculation** – Automatically calculate the available balance.
+- ⚡ **Instant Updates** – Update financial details dynamically.
+- 📱 **Responsive Design** – Works across different screen sizes.
+- 🎨 **Simple Interface** – Clean and user-friendly design.
+
+## 📸 Screenshots
+
+### 🏠 1. Dashboard
+![Dashboard screenshot](Images/img1.png)
+![Dashboard screenshot](Images/img2.png)
+
+
+*The dashboard provides an overview of income, expenses and available balance.*
+
+### 💰 2. Add Income
+
+![Dashboard screenshot](Images/Income.png)
+
+
+*Add and manage income transactions easily.*
+
+### 💸 3. Add Expenses
+
+![Dashboard screenshot](Images/Expense.png)
+
+
+*Record expenses and keep track of your spending.*
+
+### 📋 4. Transaction History
+
+![Dashboard screenshot](Images/img3.png)
+
+![Dashboard screenshot](Images/img4.png)
+
+*View recorded financial transactions in one place.*
+
+## 🛠️ Technologies Used
+
+| Technology   | Purpose                            |
+| ------------ | ---------------------------------- |
+| 🌐 HTML5     | Structure of the application       |
+| 🎨 CSS3      | Styling and responsive design      |
+| ⚡ JavaScript | Functionality and DOM manipulation |
+
+## 📂 Project Structure
+
+```text
+Income-Expense-Tracker/
+│
+├── index.html
+├── style.css
+├── script.js
+├── screenshots/
+│   ├── home.png
+│   ├── dashboard.png
+│   ├── add-income.png
+│   ├── add-expense.png
+│   └── transactions.png
+│
+└── README.md
+```
+
+## 🚀 How to Run the Project
+
+1. Download or open the project repository.
+2. Open the project folder.
+3. Locate the `index.html` file.
+4. Open it in your web browser.
+5. Start tracking your income and expenses!
+
+## 🎯 Project Objective
+
+To develop an interactive financial tracking application that helps users manage their earnings, monitor expenses and maintain better financial awareness.
+
+## 🌱 Learning Outcomes
+
+- Understanding HTML structure.
+- Applying CSS styling and responsive layouts.
+- Practicing JavaScript fundamentals.
+- Working with DOM manipulation.
+- Handling user inputs and events.
+- Performing dynamic calculations.
+
+## 🔮 Future Enhancements
+
+- 📅 Monthly and yearly financial reports.
+- 📊 Visual spending charts.
+- 💾 Transaction storage using Local Storage.
+- 🔍 Search and filter transactions.
+- 📈 Expense analysis and insights.
+
+## 👩‍💻 Developer
+
+**Jaya Sri G**
+
+💡 Interested in Web Development, Data Analytics and AI Technologies.
+
+---
+
+\<p align="center">   🌟 \<b>Track Smart. Spend Wise. Save Better!\</b> 🌟 \</p>
