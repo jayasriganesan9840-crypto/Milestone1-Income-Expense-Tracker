@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced personal income and expense management dashboard">
+    <title>Smart Finance | Income & Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <h1>Smart Finance</h1>
+        <p>Income & Expense Management</p>
+    </div>
+
+    <div class="header-actions">
+        <select id="currency" aria-label="Select currency">
+            <option value="INR">INR ₹</option>
+            <option value="USD">USD $</option>
+            <option value="EUR">EUR €</option>
+            <option value="GBP">GBP £</option>
+        </select>
+
+        <button id="theme-btn" type="button">🌙 Dark Mode</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Financial Dashboard</h2>
+        <p>Track your money. Manage your future.</p>
+    </section>
+
+    <!-- DASHBOARD SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card income-card">
+            <div class="card-icon">↗</div>
+            <h3>Total Income</h3>
+            <p id="income">₹0.00</p>
+            <small>Your total earnings</small>
+        </div>
+
+        <div class="summary-card expense-card">
+            <div class="card-icon">↘</div>
+            <h3>Total Expenses</h3>
+            <p id="expense">₹0.00</p>
+            <small>Your total spending</small>
+        </div>
+
+        <div class="summary-card balance-card">
+            <div class="card-icon">₹</div>
+            <h3>Available Balance</h3>
+            <p id="balance">₹0.00</p>
+            <small>Your remaining money</small>
+        </div>
+
+    </section>
+
+    <!-- MAIN CONTENT -->
+
+    <section class="main-grid">
+
+        <!-- ADD TRANSACTION -->
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <h2 id="form-title">Add Transaction</h2>
+            </div>
+
+            <form id="transaction-form">
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Enter description"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        max="1000000000"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Transaction Type</label>
+                    <select id="type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Business">Business</option>
+                        <option value="Scholarship">Scholarship</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Education">Education</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Health">Health</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Transaction Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <p id="form-message" class="message" role="status"></p>
+
+                <div class="form-buttons">
+                    <button type="submit" id="submit-btn" class="primary-btn">
+                        Add Transaction
+                    </button>
+
+                    <button type="button" id="cancel-btn"
+                        class="secondary-btn" hidden>
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- TRANSACTION HISTORY -->
+
+        <div class="panel">
+
+            <div class="panel-heading">
+                <h2>Transaction History</h2>
+                <span id="transaction-count" class="count-badge">0</span>
+            </div>
+
+            <div class="filter-grid">
+
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search transactions..."
+                >
+
+                <select id="filter">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income Only</option>
+                    <option value="expense">Expense Only</option>
+                </select>
+
+                <input
+                    type="date"
+                    id="date-filter"
+                    aria-label="Filter by date"
+                >
+
+            </div>
+
+            <div id="transaction-list" class="transaction-list">
+                <p class="empty-state">No transactions yet.</p>
+            </div>
+
+            <button type="button" id="export-btn" class="export-btn">
+                ↓ Export Transactions CSV
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ANALYTICS -->
+
+    <section class="analytics-grid">
+
+        <div class="panel">
+            <h2>Expense by Category</h2>
+            <div class="chart-container">
+                <canvas id="category-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Financial Overview</h2>
+            <div class="chart-container">
+                <canvas id="overview-chart"></canvas>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- QUICK SUMMARY -->
+
+    <section class="panel quick-summary">
+
+        <h2>Quick Financial Summary</h2>
+
+        <div class="quick-grid">
+
+            <div class="quick-item">
+                <span>Total Transactions</span>
+                <h3 id="quick-count">0</h3>
+            </div>
+
+            <div class="quick-item">
+                <span>Largest Expense</span>
+                <h3 id="largest-expense">₹0.00</h3>
+            </div>
+
+            <div class="quick-item">
+                <span>Largest Income</span>
+                <h3 id="largest-income">₹0.00</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+    <p id="currency-message" class="currency-message" role="status"></p>
+
+</main>
+
+<footer>
+    <p>Smart Finance | Income & Expense Tracker</p>
+    <p>Manage your finances smartly.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
